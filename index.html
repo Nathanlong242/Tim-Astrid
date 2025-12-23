@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tim & Astrid - Eine Feier der Freundschaft</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Orbitron:wght@400;500;600&family=Raleway:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --midnight: #0d1117;
+            --charcoal: #161b22;
+            --steel: #21262d;
+            --signal-blue: #58a6ff;
+            --signal-green: #3fb950;
+            --chinese-red: #c9302c;
+            --chinese-gold: #d4a853;
+            --jade: #00a86b;
+            --cream: #f0e6d3;
+            --white: #e6edf3;
+            --white-dim: rgba(230, 237, 243, 0.7);
+            --white-muted: rgba(230, 237, 243, 0.5);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Raleway', sans-serif;
+            background: var(--midnight);
+            color: var(--white);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Subtle grid pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(ellipse at 0% 50%, rgba(88, 166, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 100% 50%, rgba(201, 48, 44, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* Signal waves animation for Tim's side */
+        .signal-wave {
+            position: fixed;
+            left: 0;
+            border-radius: 50%;
+            border: 1px solid var(--signal-blue);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1;
+            animation: signalPulse 6s infinite ease-out;
+        }
+        
+        @keyframes signalPulse {
+            0% { transform: scale(0); opacity: 0.4; }
+            100% { transform: scale(3); opacity: 0; }
+        }
+        
+        /* Floating Chinese characters */
+        .float-char {
+            position: fixed;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 2em;
+            color: var(--chinese-red);
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatChar 20s infinite ease-in-out;
+        }
+        
+        @keyframes floatChar {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(5deg); }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 25px 20px;
+        }
+        
+        /* Header - Joint celebration */
+        .header {
+            text-align: center;
+            padding: 50px 35px;
+            margin-bottom: 40px;
+            position: relative;
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--steel) 100%);
+            border: 1px solid var(--steel);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--signal-blue), var(--signal-green));
+        }
+        
+        .header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--chinese-gold), var(--chinese-red));
+        }
+        
+        .header-icons {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3em;
+            color: var(--white);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        
+        .title-german {
+            font-family: 'Raleway', sans-serif;
+            font-size: 1.2em;
+            color: var(--chinese-gold);
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+        }
+        
+        .subtitle {
+            font-size: 1.1em;
+            color: var(--white-dim);
+            font-weight: 300;
+        }
+        
+        /* Navigation - Split theme */
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-btn {
+            background: var(--charcoal);
+            color: var(--white-dim);
+            border: 1px solid var(--steel);
+            padding: 13px 22px;
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.9em;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+        
+        .nav-btn:hover {
+            border-color: var(--white-muted);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+        
+        .nav-btn.active.tim {
+            background: linear-gradient(135deg, var(--signal-blue), var(--signal-green));
+            color: var(--midnight);
+            border-color: transparent;
+        }
+        
+        .nav-btn.active.astrid {
+            background: linear-gradient(135deg, var(--chinese-red), var(--chinese-gold));
+            color: var(--midnight);
+            border-color: transparent;
+        }
+        
+        .nav-btn.active.shared {
+            background: linear-gradient(135deg, var(--signal-blue), var(--chinese-red));
+            color: var(--white);
+            border-color: transparent;
+        }
+        
+        /* Sections */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Cards - Base style */
+        .card {
+            background: var(--charcoal);
+            border: 1px solid var(--steel);
+            border-radius: 10px;
+            padding: 35px;
+            margin-bottom: 25px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Tim's cards - Tech theme */
+        .card.tim::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--signal-blue), var(--signal-green));
+            border-radius: 10px 10px 0 0;
+        }
+        
+        /* Astrid's cards - Chinese theme */
+        .card.astrid::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--chinese-red), var(--chinese-gold));
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6em;
+            color: var(--white);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .card-title.tim { color: var(--signal-blue); }
+        .card-title.astrid { color: var(--chinese-gold); }
+        
+        /* Stats grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-top: 25px;
+        }
+        
+        .stat-box {
+            background: var(--steel);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 22px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-box.tim:hover {
+            border-color: var(--signal-blue);
+            box-shadow: 0 0 20px rgba(88, 166, 255, 0.2);
+        }
+        
+        .stat-box.astrid:hover {
+            border-color: var(--chinese-gold);
+            box-shadow: 0 0 20px rgba(212, 168, 83, 0.2);
+        }
+        
+        .stat-icon {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.8em;
+            color: var(--white-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+        
+        .stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5em;
+        }
+        
+        .stat-value.tim { color: var(--signal-blue); }
+        .stat-value.astrid { color: var(--chinese-gold); }
+        
+        /* Quote boxes */
+        .quote-box {
+            background: var(--steel);
+            border-radius: 8px;
+            padding: 30px 35px;
+            margin: 25px 0;
+            position: relative;
+        }
+        
+        .quote-box.tim {
+            border-left: 4px solid var(--signal-blue);
+        }
+        
+        .quote-box.astrid {
+            border-left: 4px solid var(--chinese-red);
+        }
+        
+        .quote-text {
+            font-size: 1.15em;
+            color: var(--white);
+            line-height: 1.8;
+            font-weight: 300;
+        }
+        
+        .quote-chinese {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.8em;
+            color: var(--chinese-gold);
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .quote-source {
+            font-size: 0.9em;
+            color: var(--white-muted);
+            margin-top: 15px;
+            text-align: right;
+        }
+        
+        .generate-btn {
+            display: block;
+            margin: 25px auto;
+            background: var(--steel);
+            color: var(--white);
+            border: 1px solid var(--white-muted);
+            padding: 14px 32px;
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.95em;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+        
+        .generate-btn.tim:hover {
+            background: var(--signal-blue);
+            border-color: var(--signal-blue);
+            color: var(--midnight);
+        }
+        
+        .generate-btn.astrid:hover {
+            background: var(--chinese-red);
+            border-color: var(--chinese-red);
+            color: var(--white);
+        }
+        
+        .generate-btn.shared:hover {
+            background: linear-gradient(135deg, var(--signal-blue), var(--chinese-red));
+            border-color: transparent;
+        }
+        
+        /* Skill items */
+        .skill-list {
+            margin-top: 20px;
+        }
+        
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-bottom: 1px solid var(--steel);
+            transition: all 0.3s ease;
+        }
+        
+        .skill-item:last-child {
+            border-bottom: none;
+        }
+        
+        .skill-item:hover {
+            background: rgba(255, 255, 255, 0.03);
+            padding-left: 20px;
+        }
+        
+        .skill-icon {
+            font-size: 1.8em;
+        }
+        
+        .skill-info {
+            flex: 1;
+        }
+        
+        .skill-name {
+            font-size: 1.1em;
+            color: var(--white);
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+        
+        .skill-desc {
+            font-size: 0.9em;
+            color: var(--white-muted);
+        }
+        
+        /* German phrase card */
+        .german-card {
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--steel) 100%);
+            border: 2px solid var(--chinese-gold);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            margin: 25px 0;
+        }
+        
+        .german-phrase {
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            color: var(--white);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        .german-translation {
+            font-size: 1.1em;
+            color: var(--chinese-gold);
+            margin-bottom: 10px;
+        }
+        
+        .german-context {
+            font-size: 0.95em;
+            color: var(--white-muted);
+        }
+        
+        /* Chinese proverb card */
+        .proverb-card {
+            background: linear-gradient(135deg, rgba(201, 48, 44, 0.1) 0%, rgba(212, 168, 83, 0.1) 100%);
+            border: 1px solid var(--chinese-red);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            margin: 25px 0;
+        }
+        
+        .proverb-chinese {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 2.5em;
+            color: var(--chinese-gold);
+            margin-bottom: 20px;
+            letter-spacing: 8px;
+        }
+        
+        .proverb-pinyin {
+            font-size: 1em;
+            color: var(--white-muted);
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+        
+        .proverb-meaning {
+            font-size: 1.15em;
+            color: var(--white);
+            line-height: 1.6;
+        }
+        
+        /* Together section special styling */
+        .together-card {
+            background: linear-gradient(135deg, rgba(88, 166, 255, 0.1) 0%, rgba(201, 48, 44, 0.1) 100%);
+            border: 1px solid;
+            border-image: linear-gradient(135deg, var(--signal-blue), var(--chinese-red)) 1;
+            border-radius: 0;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .together-icons {
+            font-size: 3em;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .together-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4em;
+            color: var(--white);
+            line-height: 1.8;
+            font-style: italic;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 50px 35px;
+            margin-top: 50px;
+            background: var(--charcoal);
+            border: 1px solid var(--steel);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--signal-blue), var(--signal-green));
+        }
+        
+        .footer::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--chinese-gold), var(--chinese-red));
+        }
+        
+        .footer-message {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2em;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+        
+        .footer-german {
+            font-size: 1.3em;
+            color: var(--chinese-gold);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .footer p {
+            font-size: 1.05em;
+            color: var(--white-dim);
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        
+        .footer-flags {
+            margin-top: 25px;
+            font-size: 2em;
+            letter-spacing: 15px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.2em;
+            }
+            
+            .nav-btn {
+                padding: 11px 16px;
+                font-size: 0.85em;
+            }
+            
+            .card {
+                padding: 25px 20px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .german-phrase,
+            .proverb-chinese {
+                font-size: 1.6em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-icons">
+                <span>🛰️</span>
+                <span>💕</span>
+                <span>🏮</span>
+            </div>
+            <h1 class="title">Tim & Astrid</h1>
+            <p class="title-german">EINE FEIER DER FREUNDSCHAFT</p>
+            <p class="subtitle">Two worlds, one beautiful partnership</p>
+        </header>
+        
+        <nav class="nav">
+            <button class="nav-btn active tim" onclick="showSection('tim', this, 'tim')">🛰️ Tim's Corner</button>
+            <button class="nav-btn astrid" onclick="showSection('astrid', this, 'astrid')">🏮 Astrid's Corner</button>
+            <button class="nav-btn shared" onclick="showSection('german', this, 'shared')">🇩🇪 Auf Deutsch</button>
+            <button class="nav-btn shared" onclick="showSection('together', this, 'shared')">💕 Zusammen</button>
+        </nav>
+        
+        <!-- Tim's Section -->
+        <section id="tim" class="section active">
+            <div class="card tim">
+                <h2 class="card-title tim">🛰️ Communications Specialist</h2>
+                <p style="font-size: 1.05em; color: var(--white-dim); line-height: 1.7; margin-bottom: 15px;">
+                    Military-trained, technically brilliant, and always on frequency. From radio waves to power grids, Tim speaks the language of systems.
+                </p>
+                
+                <div class="stats-grid">
+                    <div class="stat-box tim">
+                        <span class="stat-icon">📡</span>
+                        <div class="stat-label">Signal Strength</div>
+                        <div class="stat-value tim">MAX</div>
+                    </div>
+                    <div class="stat-box tim">
+                        <span class="stat-icon">⚡</span>
+                        <div class="stat-label">Power Systems</div>
+                        <div class="stat-value tim">Expert</div>
+                    </div>
+                    <div class="stat-box tim">
+                        <span class="stat-icon">🚁</span>
+                        <div class="stat-label">Drone Ops</div>
+                        <div class="stat-value tim">Pro</div>
+                    </div>
+                    <div class="stat-box tim">
+                        <span class="stat-icon">🎖️</span>
+                        <div class="stat-label">Military Grade</div>
+                        <div class="stat-value tim">A+++</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card tim">
+                <h2 class="card-title tim">🚁 Drone Enthusiast</h2>
+                <div class="skill-list">
+                    <div class="skill-item">
+                        <span class="skill-icon">🎮</span>
+                        <div class="skill-info">
+                            <div class="skill-name">Flight Operations</div>
+                            <div class="skill-desc">Smooth controls, precise maneuvers, perfect landings</div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-icon">📸</span>
+                        <div class="skill-info">
+                            <div class="skill-name">Aerial Photography</div>
+                            <div class="skill-desc">Capturing perspectives only birds used to see</div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-icon">🔧</span>
+                        <div class="skill-info">
+                            <div class="skill-name">Technical Maintenance</div>
+                            <div class="skill-desc">Keeps everything running at peak performance</div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-icon">📊</span>
+                        <div class="skill-info">
+                            <div class="skill-name">Systems Analysis</div>
+                            <div class="skill-desc">Understanding the data behind the flight</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card tim">
+                <h2 class="card-title tim">⚡ Tech Wisdom</h2>
+                <div class="quote-box tim">
+                    <div class="quote-text" id="tech-quote">
+                        "The important thing about a problem is not its solution, but the strength we gain in finding the solution."
+                    </div>
+                    <div class="quote-source" id="tech-source">— Engineering Wisdom</div>
+                </div>
+                <button class="generate-btn tim" onclick="generateTechQuote()">📡 New Transmission 📡</button>
+            </div>
+        </section>
+        
+        <!-- Astrid's Section -->
+        <section id="astrid" class="section">
+            <div class="card astrid">
+                <h2 class="card-title astrid">🏮 Chinese Culture Enthusiast</h2>
+                <p style="font-size: 1.05em; color: var(--white-dim); line-height: 1.7; margin-bottom: 15px;">
+                    From Germany to the traditions of the East—Astrid appreciates the beauty, philosophy, and artistry of Chinese culture.
+                </p>
+                
+                <div class="stats-grid">
+                    <div class="stat-box astrid">
+                        <span class="stat-icon">🐉</span>
+                        <div class="stat-label">Cultural Love</div>
+                        <div class="stat-value astrid">深</div>
+                    </div>
+                    <div class="stat-box astrid">
+                        <span class="stat-icon">🎨</span>
+                        <div class="stat-label">Appreciation</div>
+                        <div class="stat-value astrid">美</div>
+                    </div>
+                    <div class="stat-box astrid">
+                        <span class="stat-icon">🍵</span>
+                        <div class="stat-label">Tradition</div>
+                        <div class="stat-value astrid">雅</div>
+                    </div>
+                    <div class="stat-box astrid">
+                        <span class="stat-icon">🌸</span>
+                        <div class="stat-label">Spirit</div>
+                        <div class="stat-value astrid">和</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card astrid">
+                <h2 class="card-title astrid">🐉 Chinese Proverbs</h2>
+                <p style="font-size: 1.05em; color: var(--white-dim); line-height: 1.7; margin-bottom: 15px;">
+                    Ancient wisdom that transcends time and borders.
+                </p>
+                
+                <div class="proverb-card">
+                    <div class="proverb-chinese" id="proverb-chinese">千里之行，始于足下</div>
+                    <div class="proverb-pinyin" id="proverb-pinyin">Qiān lǐ zhī xíng, shǐ yú zú xià</div>
+                    <div class="proverb-meaning" id="proverb-meaning">A journey of a thousand miles begins with a single step.</div>
+                </div>
+                <button class="generate-btn astrid" onclick="generateProverb()">🏮 New Proverb 🏮</button>
+            </div>
+            
+            <div class="card astrid">
+                <h2 class="card-title astrid">🇩🇪 Deutsche Wurzeln</h2>
+                <p style="font-size: 1.05em; color: var(--white-dim); line-height: 1.7; margin-bottom: 15px;">
+                    Born in Germany, carrying the best of German culture—precision, warmth, and a love of good traditions.
+                </p>
+                
+                <div class="skill-list">
+                    <div class="skill-item">
+                        <span class="skill-icon">🏰</span>
+                        <div class="skill-info">
+                            <div class="skill-name">German Heritage</div>
+                            <div class="skill-desc">Carrying forward beautiful traditions</div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-icon">🌍</span>
+                        <div class="skill-info">
+                            <div class="skill-name">World Traveler</div>
+                            <div class="skill-desc">From Germany to wherever adventure leads</div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-icon">🤝</span>
+                        <div class="skill-info">
+                            <div class="skill-name">Cultural Bridge</div>
+                            <div class="skill-desc">Connecting East and West with grace</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- German Section -->
+        <section id="german" class="section">
+            <div class="card">
+                <h2 class="card-title" style="color: var(--chinese-gold);">🇩🇪 Deutsche Sprüche</h2>
+                <p style="font-size: 1.05em; color: var(--white-dim); line-height: 1.7; margin-bottom: 15px;">
+                    Beautiful German phrases and expressions—für euch beide!
+                </p>
+                
+                <div class="german-card">
+                    <div class="german-phrase" id="german-phrase">Zusammen ist man weniger allein</div>
+                    <div class="german-translation" id="german-translation">Together, one is less alone</div>
+                    <div class="german-context" id="german-context">A reminder that partnership makes everything better</div>
+                </div>
+                <button class="generate-btn shared" onclick="generateGerman()">🇩🇪 Neuer Spruch 🇩🇪</button>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title" style="color: var(--chinese-gold);">📚 Useful German Phrases</h2>
+                <div class="skill-list">
+                    <div class="skill-item">
+                        <span class="skill-icon">👋</span>
+                        <div class="skill-info">
+                            <div class="skill-name">Frohe Weihnachten!</div>
+                            <div class="skill-desc">Merry Christmas!</div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-icon">🎉</span>
+                        <div class="skill-info">
+                            <div class="skill-name">Ein gutes neues Jahr!</div>
+                            <div class="skill-desc">A happy new year!</div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-icon">💕</span>
+                        <div class="skill-info">
+                            <div class="skill-name">Ich hab dich lieb</div>
+                            <div class="skill-desc">I love you (affectionate)</div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-icon">🍻</span>
+                        <div class="skill-info">
+                            <div class="skill-name">Prost!</div>
+                            <div class="skill-desc">Cheers!</div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <span class="skill-icon">🙏</span>
+                        <div class="skill-info">
+                            <div class="skill-name">Danke schön</div>
+                            <div class="skill-desc">Thank you very much</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Together Section -->
+        <section id="together" class="section">
+            <div class="card">
+                <h2 class="card-title" style="background: linear-gradient(90deg, var(--signal-blue), var(--chinese-red)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">💕 Your Story</h2>
+                <p style="font-size: 1.05em; color: var(--white-dim); line-height: 1.7; margin-bottom: 15px;">
+                    A military posting brought you together—two people from different worlds who found something special.
+                </p>
+                
+                <div class="together-card">
+                    <div class="together-icons">
+                        <span>🇩🇪</span>
+                        <span>💕</span>
+                        <span>🇺🇸</span>
+                    </div>
+                    <div class="together-text">
+                        From military base to life partners, from German efficiency to American innovation, from different languages to shared understanding—your story is proof that love transcends all borders.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title" style="color: var(--jade);">🌍 The Best of Both Worlds</h2>
+                <div class="stats-grid">
+                    <div class="stat-box tim">
+                        <span class="stat-icon">🛠️</span>
+                        <div class="stat-label">Tim Brings</div>
+                        <div class="stat-value tim">Tech</div>
+                    </div>
+                    <div class="stat-box astrid">
+                        <span class="stat-icon">🎨</span>
+                        <div class="stat-label">Astrid Brings</div>
+                        <div class="stat-value astrid">Culture</div>
+                    </div>
+                    <div class="stat-box tim">
+                        <span class="stat-icon">📡</span>
+                        <div class="stat-label">He Offers</div>
+                        <div class="stat-value tim">Signal</div>
+                    </div>
+                    <div class="stat-box astrid">
+                        <span class="stat-icon">💫</span>
+                        <div class="stat-label">She Offers</div>
+                        <div class="stat-value astrid">Soul</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title" style="color: var(--chinese-gold);">🎁 A Gift of Words</h2>
+                <div class="quote-box tim" style="border-left-color: var(--jade);">
+                    <div class="quote-text">
+                        Tim and Astrid—you're a perfect example of how different backgrounds create stronger partnerships. Tim's technical mind and Astrid's cultural heart make for an unbeatable combination.
+                        <br><br>
+                        Whether you're debugging systems or exploring ancient traditions, flying drones or discussing philosophy, you do it better together.
+                        <br><br>
+                        <em>Ihr seid wunderbar zusammen.</em> 💚
+                    </div>
+                    <div class="quote-source">— Mit Liebe und Freundschaft 🎄</div>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="footer">
+            <p class="footer-message">Merry Christmas!</p>
+            <p class="footer-german">Frohe Weihnachten, Tim & Astrid!</p>
+            <p>May your frequencies always be clear and your tea always be warm.</p>
+            <p>Here's to more adventures, more discoveries, and more years together.</p>
+            <div class="footer-flags">🇩🇪 🎄 🇺🇸</div>
+        </footer>
+    </div>
+    
+    <script>
+        // Create signal waves (Tim's side)
+        function createSignalWaves() {
+            for (let i = 0; i < 4; i++) {
+                const wave = document.createElement('div');
+                wave.className = 'signal-wave';
+                const size = Math.random() * 60 + 40;
+                wave.style.width = size + 'px';
+                wave.style.height = size + 'px';
+                wave.style.top = Math.random() * 100 + '%';
+                wave.style.animationDelay = Math.random() * 6 + 's';
+                document.body.appendChild(wave);
+            }
+        }
+        
+        // Create floating Chinese characters (Astrid's side)
+        function createFloatingChars() {
+            const chars = ['福', '愛', '和', '美', '德', '友', '樂', '緣'];
+            for (let i = 0; i < 8; i++) {
+                const char = document.createElement('div');
+                char.className = 'float-char';
+                char.textContent = chars[Math.floor(Math.random() * chars.length)];
+                char.style.right = Math.random() * 40 + '%';
+                char.style.top = Math.random() * 100 + '%';
+                char.style.animationDelay = Math.random() * 10 + 's';
+                char.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                document.body.appendChild(char);
+            }
+        }
+        
+        createSignalWaves();
+        createFloatingChars();
+        
+        // Navigation
+        function showSection(sectionId, btn, theme) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => {
+                b.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            btn.classList.add('active');
+        }
+        
+        // Tech quotes for Tim
+        const techQuotes = [
+            { quote: "The important thing about a problem is not its solution, but the strength we gain in finding the solution.", source: "Engineering Wisdom" },
+            { quote: "In the middle of difficulty lies opportunity.", source: "Albert Einstein" },
+            { quote: "The best way to predict the future is to create it.", source: "Peter Drucker" },
+            { quote: "Simplicity is the ultimate sophistication.", source: "Leonardo da Vinci" },
+            { quote: "First, solve the problem. Then, write the code.", source: "John Johnson" },
+            { quote: "Any sufficiently advanced technology is indistinguishable from magic.", source: "Arthur C. Clarke" },
+            { quote: "The only way to do great work is to love what you do.", source: "Steve Jobs" },
+            { quote: "Communication works for those who work at it.", source: "John Powell" },
+            { quote: "Clear communication is the bridge between confusion and clarity.", source: "Nat Turner" },
+            { quote: "Power is nothing without control.", source: "Engineering Principle" }
+        ];
+        
+        function generateTechQuote() {
+            const q = techQuotes[Math.floor(Math.random() * techQuotes.length)];
+            document.getElementById('tech-quote').textContent = `"${q.quote}"`;
+            document.getElementById('tech-source').textContent = `— ${q.source}`;
+        }
+        
+        // Chinese proverbs for Astrid
+        const proverbs = [
+            { chinese: "千里之行，始于足下", pinyin: "Qiān lǐ zhī xíng, shǐ yú zú xià", meaning: "A journey of a thousand miles begins with a single step." },
+            { chinese: "学无止境", pinyin: "Xué wú zhǐ jìng", meaning: "Learning has no limits." },
+            { chinese: "有朋自远方来，不亦乐乎", pinyin: "Yǒu péng zì yuǎn fāng lái, bù yì lè hū", meaning: "How happy we are when friends come from afar." },
+            { chinese: "塞翁失马，焉知非福", pinyin: "Sài wēng shī mǎ, yān zhī fēi fú", meaning: "A loss may turn out to be a blessing in disguise." },
+            { chinese: "入乡随俗", pinyin: "Rù xiāng suí sú", meaning: "When in Rome, do as the Romans do." },
+            { chinese: "一见钟情", pinyin: "Yī jiàn zhōng qíng", meaning: "Love at first sight." },
+            { chinese: "百闻不如一见", pinyin: "Bǎi wén bù rú yī jiàn", meaning: "Seeing once is better than hearing a hundred times." },
+            { chinese: "水滴石穿", pinyin: "Shuǐ dī shí chuān", meaning: "Constant dripping wears away the stone. (Persistence pays off)" },
+            { chinese: "缘分", pinyin: "Yuán fèn", meaning: "Fate that brings people together; destiny." },
+            { chinese: "心心相印", pinyin: "Xīn xīn xiāng yìn", meaning: "Hearts that understand each other perfectly." }
+        ];
+        
+        function generateProverb() {
+            const p = proverbs[Math.floor(Math.random() * proverbs.length)];
+            document.getElementById('proverb-chinese').textContent = p.chinese;
+            document.getElementById('proverb-pinyin').textContent = p.pinyin;
+            document.getElementById('proverb-meaning').textContent = p.meaning;
+        }
+        
+        // German phrases
+        const germanPhrases = [
+            { phrase: "Zusammen ist man weniger allein", translation: "Together, one is less alone", context: "A reminder that partnership makes everything better" },
+            { phrase: "Liebe ist das Einzige, was wächst, wenn man es teilt", translation: "Love is the only thing that grows when you share it", context: "A beautiful truth about love" },
+            { phrase: "Aller Anfang ist schwer", translation: "Every beginning is hard", context: "But you two have proven that it's worth it" },
+            { phrase: "Wo ein Wille ist, ist auch ein Weg", translation: "Where there's a will, there's a way", context: "Determination overcomes all obstacles" },
+            { phrase: "Gemütlichkeit", translation: "A feeling of warmth, friendliness, and belonging", context: "That special German coziness you create together" },
+            { phrase: "Zwei Seelen, ein Gedanke", translation: "Two souls, one thought", context: "When partners are truly in sync" },
+            { phrase: "Das Leben ist kein Ponyhof", translation: "Life is not a pony farm", context: "A funny way to say life isn't always easy—but you handle it!" },
+            { phrase: "Ich freue mich auf euch", translation: "I'm looking forward to seeing you", context: "Because time with friends is precious" },
+            { phrase: "Heimat ist, wo das Herz ist", translation: "Home is where the heart is", context: "And you've found home in each other" },
+            { phrase: "Freundschaft ist eine Seele in zwei Körpern", translation: "Friendship is one soul in two bodies", context: "The deepest bond between people" }
+        ];
+        
+        function generateGerman() {
+            const g = germanPhrases[Math.floor(Math.random() * germanPhrases.length)];
+            document.getElementById('german-phrase').textContent = g.phrase;
+            document.getElementById('german-translation').textContent = g.translation;
+            document.getElementById('german-context').textContent = g.context;
+        }
+    </script>
+</body>
+</html>
